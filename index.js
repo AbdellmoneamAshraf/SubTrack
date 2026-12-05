@@ -19,6 +19,9 @@ const deleteSub = document.getElementById("delete-modal");
 const STORAGE_KEY = "subTrack_Storage";
 const ResetFilterAllBtn = document.getElementById("Reset-Filter");
 const form_btn = document.querySelector(".form_btn");
+const statTotal = document.getElementById("stat-total");
+const statActive = document.getElementById("stat-active");
+const statSpend = document.getElementById("stat-spend");
 let subscriptions = [];
 let editingId = null;
 let deleteId = null
@@ -39,21 +42,36 @@ function handleSubmit(e) {
         });
         showMessage("subscription Added");
     } else {
-       const index = subscriptions.findIndex((item) => {
+        const index = subscriptions.findIndex((item) => {
             return item.id == editingId
 
-       })
-       subscriptions.splice(index, 1, data)
-       editingId = null;
-       showMessage("subscription Updated");
-       form_btn.querySelector("span").textContent = "Add Subscription"
-       form_btn.classList.replace("bg-orange-700", "bg-sky-700")
+        })
+        subscriptions.splice(index, 1, { id: editingId, ...data });
+        editingId = null;
+        showMessage("subscription Updated");
+        form_btn.querySelector("span").textContent = "Add Subscription"
+        form_btn.classList.replace("bg-orange-700", "bg-sky-700")
     }
     // save local storage
     saveSubscription();
     resetForm();
     // render
     render();
+}
+function renderStats() {
+    const total = subscriptions.length;
+    const active = subscriptions.filter(item => item.status === "active");
+    const totals = active.reduce((acc, item) => {
+        acc[item.currency] = (acc[item.currency] || 0) + item.monthlyCost;
+        return acc;
+    }, {});
+    const spendText = Object.entries(totals)
+        .map(([currency, amount]) => `${amount.toFixed(2)} ${currency}`)
+        .join(" + ") || "0.00";
+        statSpend.textContent = spendText;
+    statTotal.textContent = total;
+    statActive.textContent = active.length;
+
 }
 
 ///! Notification
@@ -171,11 +189,11 @@ ResetFilterAllBtn.addEventListener(`click`, () => {
     status_subscription.value = 'all';
     renderTable()
 })
-///! Render 
+///! Render
 function render() {
     renderTable()
+    renderStats()
 }
-
 ///! validation
 // /Yousef/ --> Match Yousef
 const patterns = {
@@ -286,22 +304,3 @@ render()
 
 
 
-
-
-const arr = [{
-    id: 1,
-    title: "Title1"
-},
-{
-    id: 2,
-    title: "Title2"
-},
-{
-    id: 3,
-    title: "Title3"
-}
-]
-arr.splice(0, 1, {
-    title: "TEst"
-})
-console.log(arr);

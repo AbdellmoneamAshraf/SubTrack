@@ -13,8 +13,7 @@
     </head>
 
     <body>
-        <div id="toast-container">
-            
+        <div id="toast-container">  
         </div>
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
             <div id="delete-modal" class="fixed inset-0 hidden bg-black/10 z-10 backdrop-blur-md flex items-center justify-center">
@@ -41,7 +40,7 @@
                         </div>
                         <div class="flex flex-col">
                             <h2 class="leading-0 text-sm font-medium text-black/60">Total License</h2>
-                            <span class="leading-0 font-bold">3</span>
+                            <span id="stat-total" class="leading-0 font-bold">3</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-200">
@@ -50,7 +49,7 @@
                         </div>
                         <div class="flex flex-col">
                             <h2 class="leading-0 text-sm font-medium text-black/60">Active Status</h2>
-                            <span class="leading-0 font-bold">1</span>
+                            <span id="stat-active" class="leading-0 font-bold">1</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-200">
@@ -59,7 +58,7 @@
                         </div>
                         <div class="flex flex-col">
                             <h2 class="leading-0 text-sm font-medium text-black/60">Monthly Spend</h2>
-                            <div class="flex items-center gap-1">
+                            <div id="stat-spend" class="flex items-center gap-1">
                                 <span class="leading-0 font-medium">45.00 USD</span>
                                 <span class="leading-0 font-medium">+</span>
                                 <span class="leading-0 font-medium">100 EGP</span>

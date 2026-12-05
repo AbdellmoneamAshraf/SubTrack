@@ -15,9 +15,10 @@ const status_subscription = document.getElementById("status_subscription");
 const tableBody = document.getElementById("subscription-tbody");
 const deleteModal = document.getElementById("delete-modal");
 const cancelModal = document.getElementById("cancel-modal");
-const deleteSub = document.getElementById("delete-modal");
+const deleteSub = document.getElementById("confirm-delete-modal");
 const STORAGE_KEY = "subTrack_Storage";
 const ResetFilterAllBtn = document.getElementById("Reset-Filter");
+const recordCount = document.getElementById("record-count");
 const form_btn = document.querySelector(".form_btn");
 const statTotal = document.getElementById("stat-total");
 const statActive = document.getElementById("stat-active");
@@ -144,6 +145,7 @@ function renderTable() {
     const filtered = getFilteredSubscriptions();
     tableBody.replaceChildren();
     filtered.forEach(item => tableBody.append(createRow(item)));
+    recordCount.textContent = `Record Item/s (${filtered.length})`;
 }
 ///! Delete Subscription
 function openDeleteModal(id) {
@@ -235,7 +237,7 @@ function isValidDate(value) {
 function isValidUrl(value) {
     try {
         const url = new URL(value); // URL Object
-        return url.protocol === "https:" && url.hostname.includes(".") && url.username === "" && url.password === ""; // true or false
+        return (url.protocol === "http:" || url.protocol === "https:") && url.hostname.includes(".") && url.username === "" && url.password === ""; // true or false
     } catch {
         return false;
     }
@@ -244,7 +246,7 @@ function isValidUrl(value) {
 function validationForm() {
     let valid = true;
     console.log("Valid");
-    for (inputName of Object.keys(fields)) {
+    for (const inputName of Object.keys(fields)) {
         if (!validationField(inputName)) {
             valid = false;
         }
